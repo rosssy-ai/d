@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kiss Day 🕊️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(to top, #ff758c, #ff7eb3);
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    color:#fff;
+}
+
+.tap{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:1.3rem;
+    animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+    0%,100%{opacity:1}
+    50%{opacity:0.4}
+}
+
+.scene{ display:none; }
+
+.bird{
+    position:absolute;
+    top:32%;
+    width:160px;
+}
+
+.left{
+    left:-200px;
+    animation:flyLeft 2.5s forwards;
+}
+
+.right{
+    right:-200px;
+    transform: scaleX(-1);
+    animation:flyRight 2.5s forwards;
+}
+
+@keyframes flyLeft{
+    to{ left:42%; }
+}
+
+@keyframes flyRight{
+    to{ right:42%; }
+}
+
+.kiss{
+    position:absolute;
+    top:38%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:2.5rem;
+    opacity:0;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:translateX(-50%) scale(1)}
+    50%{transform:translateX(-50%) scale(1.4)}
+    100%{transform:translateX(-50%) scale(1)}
+}
+
+.heart{
+    position:absolute;
+    bottom:0;
+    font-size:1.6rem;
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-100vh);opacity:0}
+}
+
+.note{
+    display:none;
+    position:absolute;
+    bottom:7%;
+    left:50%;
+    transform:translateX(-50%);
+    width:85%;
+    padding:20px;
+    background:rgba(255,255,255,0.18);
+    border-radius:16px;
+    font-size:1rem;
+    line-height:1.6;
+    animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translate(-50%,20px)}
+    to{opacity:1;transform:translate(-50%,0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="tap" id="tapText">Touch anywhere 💕</div>
+
+<div class="scene" id="scene">
+
+    <!-- YOUR BIRD GIF -->
+    <img src="bird.gif" class="bird left" alt="bird">
+    <img src="bird.gif" class="bird right" alt="bird">
+
+    <div class="kiss" id="kiss">💋</div>
+
+    <div class="note" id="note">
+        <b><i>HAPPY KISS DAY😘</b><br>
+        Kiss ka matlab hamesha paas aana hi nahi hota…<br>
+        kabhi-kabhi door reh kar bhi dil ko chhoo lena hota hai.<br><br>
+
+        Imagine aapke forehead pe ek soft sa kiss kru—<br>
+        wo meri care, respect aur sukoon ka ehsaas de aapko🫣.<br>
+        Jaise wo kiss keh rahi ho: <i>“aap safe ho, aap special ho.”</i><br><br>
+
+        Aur ek flying kiss main door se bhej rha hoon—<br>
+        par usme meri yaadein, meri smile<br>
+        aur mera pura din chhupa hoga.<br><br>
+
+        Aaj Kiss Day par bas itna hi kehna hai—<br>
+        mere kisses shor nahi karte,<br>
+        wo dheere se aapke dil tak pahunchte hain 💫💋<br>
+        
+    </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.body.addEventListener("click", startScene, { once:true });
+
+function startScene(){
+    document.getElementById("tapText").style.display="none";
+    document.getElementById("scene").style.display="block";
+    document.getElementById("music").play();
+
+    // show kiss + hearts
+    setTimeout(()=>{
+        document.getElementById("kiss").style.opacity="1";
+        setInterval(createHeart, 300);
+    },2600);
+
+    // show note
+    setTimeout(()=>{
+        document.getElementById("note").style.display="block";
+    },4800);
+}
+
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+}
+</script>
+
+</body>
+</html>
